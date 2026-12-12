@@ -6,6 +6,7 @@ set -eu
 
 export PATH="/app/bin:${PATH}"
 export CMAKE_BUILD_PARALLEL_LEVEL="$(nproc 2>/dev/null || echo 2)"
+cl_cef_version=cl-cef-995f202
 
 setup_out=$(ocicl setup)
 runtime=$(printf '%s\n' "$setup_out" | sed -n 's/.*#P"\(.*ocicl-runtime.lisp\)".*/\1/p' | head -n 1)
@@ -16,14 +17,14 @@ if [ -z "$runtime" ] || [ ! -f "$runtime" ]; then
 fi
 export OCICL_RUNTIME="$runtime"
 
-if [ ! -f ocicl/cl-cef-ff7b41f/cl-cef.asd ]; then
+if [ ! -f ocicl/$cl_cef_version/cl-cef.asd ]; then
     printf '%s\n' "Vendored ocicl systems are missing" >&2
     exit 1
 fi
 tab=$(printf '\t')
 sed -i "s|^${tab}cd \$(makefile_dir) && CL_SOURCE_REGISTRY= \$(OCICL) -c never install|${tab}true|" makefile
 sed -i 's/^CFLAGS ?=/CFLAGS +=/' ocicl/cl-clipboard-e52a716/makefile
-sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/cl-cef-ff7b41f/CMakeLists.txt
+sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/$cl_cef_version/CMakeLists.txt
 
 cef_root="${PWD}/cef-sdk"
 if [ ! -d "${cef_root}/include" ] || [ ! -d "${cef_root}/Release" ]; then

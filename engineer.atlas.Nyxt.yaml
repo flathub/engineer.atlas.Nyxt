@@ -82,14 +82,14 @@ modules:
     sources:
       - type: git
         url: https://github.com/atlas-engineer/nyxt.git
-        tag: "5.1.0"
-        commit: 02d338bdcdcf71bb14f80da32ca5b46d271a5e96
+        tag: "5.2.0"
+        commit: 1117db79ca02152580f7a3f5fbb55513367367d0
       - type: patch
-        path: nyxt-5.1.0-metainfo.patch
+        path: nyxt-version-metainfo.patch
       - type: archive
         strip-components: 0
-        url: https://github.com/atlas-engineer/nyxt/releases/download/5.1.0/nyxt-5.1.0-ocicl.tar.gz
-        sha256: af8ce4e52b6245131bde888ece803824dedfe0e58f45fe39f1bbe4d290ef7bab
+        url: https://github.com/atlas-engineer/nyxt/releases/download/5.2.0/nyxt-5.2.0-ocicl.tar.gz
+        sha256: cb845e718286c285f3750eed434b85bf14015af134a1f0cd0191e83cd2bd79b4
       - type: archive
         dest: cef-sdk
         url: https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_linux64_minimal.tar.bz2
