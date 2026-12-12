@@ -8,7 +8,7 @@ FLATPAK_MANIFEST := $(FLATPAK_APP_ID).yaml
 
 .PHONY: flatpak-build
 flatpak-build:
-	@$(FLATPAK_BUILDER) --force-clean --user --install --default-branch=local-flathub build $(FLATPAK_MANIFEST)
+	@$(FLATPAK_BUILDER) --force-clean --user --install-deps-from=flathub --install --default-branch=local-flathub build $(FLATPAK_MANIFEST)
 
 .PHONY: flatpak-run
 flatpak-run:
