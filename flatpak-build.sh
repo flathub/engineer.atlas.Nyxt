@@ -16,14 +16,14 @@ if [ -z "$runtime" ] || [ ! -f "$runtime" ]; then
 fi
 export OCICL_RUNTIME="$runtime"
 
-if [ ! -f ocicl/cl-cef-ff7b41f/cl-cef.asd ]; then
+if [ ! -f ocicl/cl-cef-7579bae/cl-cef.asd ]; then
     printf '%s\n' "Vendored ocicl systems are missing" >&2
     exit 1
 fi
 tab=$(printf '\t')
 sed -i "s|^${tab}cd \$(makefile_dir) && CL_SOURCE_REGISTRY= \$(OCICL) -c never install|${tab}true|" makefile
 sed -i 's/^CFLAGS ?=/CFLAGS +=/' ocicl/cl-clipboard-e52a716/makefile
-sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/cl-cef-ff7b41f/CMakeLists.txt
+sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/cl-cef-7579bae/CMakeLists.txt
 
 cef_root="${PWD}/cef-sdk"
 if [ ! -d "${cef_root}/include" ] || [ ! -d "${cef_root}/Release" ]; then

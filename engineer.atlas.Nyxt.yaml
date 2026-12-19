@@ -82,18 +82,18 @@ modules:
     sources:
       - type: git
         url: https://github.com/atlas-engineer/nyxt.git
-        tag: "5.1.0"
-        commit: 02d338bdcdcf71bb14f80da32ca5b46d271a5e96
+        tag: "5.3.0"
+        commit: 0fb5712014671173763bbe8fc874e59d19175783
       - type: patch
-        path: nyxt-5.1.0-metainfo.patch
+        path: nyxt-5.3.0-metainfo.patch
       - type: archive
         strip-components: 0
-        url: https://github.com/atlas-engineer/nyxt/releases/download/5.1.0/nyxt-5.1.0-ocicl.tar.gz
-        sha256: af8ce4e52b6245131bde888ece803824dedfe0e58f45fe39f1bbe4d290ef7bab
+        url: https://github.com/atlas-engineer/nyxt/releases/download/5.3.0/nyxt-5.3.0-ocicl.tar.gz
+        sha256: 39e646ce2b05d045547faa58e23f1602e587ff4cf97f75f9af57ab42367ead80
       - type: archive
         dest: cef-sdk
         url: https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_linux64_minimal.tar.bz2
-        sha256: d63964452b43b1272c6a3a2884e1b6626894662b8a10dab76304bd9fe6d1dea8
+        sha256: d94c24fe200851cb555b67f534c0edad25d8f2c6bcd7cc11339ee892d8bc304e
       - type: file
         path: flatpak-build.sh
     build-commands:
