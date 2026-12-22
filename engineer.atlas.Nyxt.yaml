@@ -22,6 +22,7 @@ finish-args:
   - --env=SBCL_HOME=/app/lib/sbcl
   - --env=CL_CEF_LIBRARY=/app/lib/cef/libcl-cef.so
   - --env=CL_CLIPBOARD_LIBRARY=/app/lib/libcl-clipboard.so
+  - --env=LIBGHOSTTY_VT=/app/lib/libghostty-vt.so.1
 
 cleanup:
   - /include
@@ -74,6 +75,36 @@ modules:
     build-commands:
       - install -Dm755 ocicl /app/bin/ocicl
 
+  - name: libghostty-vt
+    buildsystem: simple
+    sources:
+      - type: archive
+        url: https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz
+        sha256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+        dest: zig
+        strip-components: 1
+      - type: archive
+        url: https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2.tar.gz
+        sha256: 1dcafa8a3357f3a6bbf4f2696e61de611400c5469518716793dfffd35f008b3e
+        strip-components: 1
+      - type: archive
+        url: https://release.files.ghostty.org/libghostty-vt/1.0.2/libghostty-vt-1.0.2-deps.tar.gz
+        sha256: c56156dbea82fdf71f13bf0d704cdf4393b6a04208d7f9691e0d7f60c7f9ca4d
+        dest: deps
+        strip-components: 1
+    build-commands:
+      - chmod 755 zig/zig
+      - |
+        cache=$(mktemp -d)
+        ZIG_GLOBAL_CACHE_DIR=$cache \
+          "$(pwd -P)/zig/zig" build \
+          --prefix /app \
+          --system "$(pwd -P)/deps" \
+          -Doptimize=ReleaseFast \
+          -Dcpu=baseline
+        rm -rf "$cache" /app/lib/libghostty-vt.a /app/lib/cmake
+        test -e /app/lib/libghostty-vt.so.1
+
   - name: nyxt
     buildsystem: simple
     build-options:
@@ -82,18 +113,18 @@ modules:
     sources:
       - type: git
         url: https://github.com/atlas-engineer/nyxt.git
-        tag: "5.3.0"
-        commit: 0fb5712014671173763bbe8fc874e59d19175783
+        tag: "5.3.3"
+        commit: 5ca1d0f400b23f17930cc785b23f1f35bcce6fbc
       - type: patch
-        path: nyxt-5.3.0-metainfo.patch
+        path: nyxt-5.3.3-metainfo.patch
       - type: archive
         strip-components: 0
-        url: https://github.com/atlas-engineer/nyxt/releases/download/5.3.0/nyxt-5.3.0-ocicl.tar.gz
-        sha256: 39e646ce2b05d045547faa58e23f1602e587ff4cf97f75f9af57ab42367ead80
+        url: https://github.com/atlas-engineer/nyxt/releases/download/5.3.3/nyxt-5.3.3-ocicl.tar.gz
+        sha256: ed8e89263e7a57cce64bf7fc56dda58b0b2c144fd4e277e1d6e15f68b3f93adc
       - type: archive
         dest: cef-sdk
         url: https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_linux64_minimal.tar.bz2
-        sha256: d94c24fe200851cb555b67f534c0edad25d8f2c6bcd7cc11339ee892d8bc304e
+        sha256: 6b96711a6d36e8a9ed1a30dad5ba3304e690cead87c7b6b52e728a052e5ac122
       - type: file
         path: flatpak-build.sh
     build-commands:

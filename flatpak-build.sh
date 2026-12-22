@@ -16,14 +16,14 @@ if [ -z "$runtime" ] || [ ! -f "$runtime" ]; then
 fi
 export OCICL_RUNTIME="$runtime"
 
-if [ ! -f ocicl/cl-cef-7579bae/cl-cef.asd ]; then
+if [ ! -f ocicl/cl-cef-4e5ffc6/cl-cef.asd ]; then
     printf '%s\n' "Vendored ocicl systems are missing" >&2
     exit 1
 fi
 tab=$(printf '\t')
 sed -i "s|^${tab}cd \$(makefile_dir) && CL_SOURCE_REGISTRY= \$(OCICL) -c never install|${tab}true|" makefile
 sed -i 's/^CFLAGS ?=/CFLAGS +=/' ocicl/cl-clipboard-e52a716/makefile
-sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/cl-cef-7579bae/CMakeLists.txt
+sed -i '/COPY_FILES("cl-cef-helper"/d' ocicl/cl-cef-4e5ffc6/CMakeLists.txt
 
 cef_root="${PWD}/cef-sdk"
 if [ ! -d "${cef_root}/include" ] || [ ! -d "${cef_root}/Release" ]; then
@@ -92,7 +92,11 @@ if [ -z "$libfixposix" ] || [ -z "$libenchant" ]; then
     printf '%s\n' "libfixposix or libenchant-2 was not installed" >&2
     exit 1
 fi
+if [ ! -e /app/lib/libghostty-vt.so.1 ]; then
+    printf '%s\n' "libghostty-vt.so.1 was not installed" >&2
+    exit 1
+fi
 
-if ldd /app/bin/nyxt /app/lib/cef/libcef.so /app/lib/cef/libcl-cef.so /app/lib/cef/cl-cef-helper /app/lib/libcl-clipboard.so "$libfixposix" "$libenchant" | grep -E 'not found|undefined symbol'; then
+if ldd /app/bin/nyxt /app/lib/cef/libcef.so /app/lib/cef/libcl-cef.so /app/lib/cef/cl-cef-helper /app/lib/libcl-clipboard.so /app/lib/libghostty-vt.so.1 "$libfixposix" "$libenchant" | grep -E 'not found|undefined symbol'; then
     exit 1
 fi
