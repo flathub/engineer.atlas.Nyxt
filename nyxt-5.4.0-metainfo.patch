@@ -1,9 +1,12 @@
---- a/assets/nyxt.metainfo.xml
-+++ b/assets/nyxt.metainfo.xml
-@@ -53,6 +53,21 @@
+--- a/assets/nyxt.metainfo.xml	2026-12-29 22:00:06.822922113 -0600
++++ b/assets/nyxt.metainfo.xml	2026-12-29 22:00:06.835266975 -0600
+@@ -53,6 +53,24 @@
  </screenshots>
    <!-- Only those published on Flathub are listed -->
    <releases>
++    <release version="5.4.0" date="2026-12-29">
++      <url>https://nyxt-browser.com/article/release-5.4.0.org</url>
++    </release>
 +    <release version="5.3.3" date="2026-12-21">
 +      <url>https://nyxt-browser.com/article/release-5.3.3.org</url>
 +    </release>
