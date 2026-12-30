@@ -124,7 +124,7 @@ modules:
       - type: archive
         dest: cef-sdk
         url: https://github.com/atlas-engineer/cef/releases/download/150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_linux64_minimal.tar.bz2
-        sha256: 51e52da952c037966a2e3a4774a206f55676930dceff856b0f5c237fda047d62
+        sha256: b0afc750c921f469d1d1dce0451e762d80e70ea3ee80e321ca66666bf4ce166f
       - type: file
         path: flatpak-build.sh
     build-commands:
